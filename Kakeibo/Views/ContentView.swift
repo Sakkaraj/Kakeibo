@@ -11,7 +11,7 @@ struct ContentView: View {
         TabView {
             TransactionListView()
                 .tabItem {
-                    Label("Transactoins", systemImage: "list.bullet")
+                    Label("Transactions", systemImage: "list.bullet")
                 }
             SummaryView()
                 .tabItem {

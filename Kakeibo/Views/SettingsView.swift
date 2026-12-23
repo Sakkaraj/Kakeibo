@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @AppStorage("appTheme") private var theme: AppTheme = .system
+    @AppStorage("receiptLanguage") private var receiptLanguage: ReceiptLanguage = .fromDevice
     
     var body: some View {
         Form {
@@ -17,7 +18,11 @@ struct SettingsView: View {
                     Text(option.label).tag(option)
                 }
             }
-            .pickerStyle(.segmented)
+            Picker("Receipt language", selection: $receiptLanguage) {
+                ForEach(ReceiptLanguage.allCases) { language in
+                    Text(language.label).tag(language)
+                }
+            }
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
@@ -25,5 +30,7 @@ struct SettingsView: View {
 }
 
 #Preview {
-    SettingsView()
+    NavigationStack {
+        SettingsView()
+    }
 }
